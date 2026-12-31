@@ -2,8 +2,8 @@
 # Tablet checks (model, Developer Mode, OS version, space, battery, Wi-Fi) and the install-state files.
 # Sourced by install-omarchy.sh. Needs host/common.sh and host/ssh.sh.
 
-# reMarkable OS versions omarkable was tested on (IMG_VERSION in /etc/os-release). Others need
-# --allow-untested-os or an interactive yes, because the display bridge depends on reMarkable's
+# reMarkable OS versions omarkable was tested on (IMG_VERSION in /etc/os-release).
+# Other versions continue with a warning; the display bridge depends on reMarkable's
 # display library, which an OS update can change.
 OMK_SUPPORTED_OS_VERSIONS="3.29.1.0"
 
@@ -11,7 +11,7 @@ OMK_NEED_KB_LIGHT=4194304  # first light install: root tarball, unpacked root, p
 OMK_NEED_KB_UPDATE=1048576 # light install over an existing root/ (about 1 GB)
 OMK_NEED_KB_FULL=2097152   # full mode keeps the tarball and staging under /home (about 2 GB)
 OMK_MIN_BATTERY=30
-OMK_ALLOW_UNTESTED_OS=${OMK_ALLOW_UNTESTED_OS:-0}
+OMK_ALLOW_UNTESTED_OS=${OMK_ALLOW_UNTESTED_OS:-1}
 
 omk_run_probe() {
   if ! omk_remote_script <"$OMK_REPO/host/remote/probe.sh" >"$OMK_TMP/probe.out" 2>"$OMK_TMP/probe.err" ||
@@ -92,7 +92,7 @@ omk_check_os() {
   omk_info "The display bridge uses reMarkable's own display library, which an OS update can change; the desktop"
   omk_info "may not show up. Light mode never changes the stock system, so a reboot always brings it back."
   if [ "$OMK_ALLOW_UNTESTED_OS" = 1 ]; then
-    omk_info "continuing because of --allow-untested-os"
+    omk_info "continuing on untested reMarkable OS"
     return 0
   fi
   if [ "$OMK_DRY_RUN" = 1 ]; then
