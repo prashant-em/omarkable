@@ -19,6 +19,8 @@ omarkable puts an Omarchy-style Linux desktop on your reMarkable Paper Pro: Arch
 
 **Full mode is a dual boot.** omarkable runs as its own system from the tablet's spare system slot, and the reMarkable OS stays on the other slot with your notebooks, a restart away. **Light mode. Try it: runs as an app on your reMarkable OS.**
 
+> **Fork note:** Untested reMarkable OS versions continue by default with a warning. Compatibility is not verified; OS updates can change the display library.
+
 It is an independent, MIT-licensed community project. Home page: [omarkable.org](https://omarkable.org). The latest release is [omarkable 1.0.1215](https://github.com/peconi/omarkable/releases/latest), with kernel [v6.12.49-omk8](https://github.com/peconi/omarkable-kernel/releases/tag/v6.12.49-omk8); what the first release brought: [v1.0 release notes](docs/releases/v1.0.md). A release is a build we publish; its number is the build number, the one the tablet shows (omarkable 1.0.N).
 
 > [!IMPORTANT]
@@ -50,7 +52,7 @@ Both modes give you the same desktop, apps, look and PIN lock. The full comparis
 ## Requirements
 
 - A reMarkable Paper Pro (the 11.8 inch color model with the Type Folio keyboard). The Paper Pro Move, Paper Pure, reMarkable 1 and reMarkable 2 are not supported.
-- reMarkable OS 3.29.1.0. The installer refuses versions it has not been tested on.
+- reMarkable OS 3.29.1.0 was tested upstream. This fork warns but continues on other versions.
 - Developer Mode on the tablet: Settings > General > Paper tablet > Software > Advanced > Developer mode. Turning it on erases the tablet once, so sync your notebooks to the reMarkable cloud first.
 - A Mac or a Linux computer with `git`, `ssh`, `curl` and `tar`. macOS has them (it offers to install `git` with Apple's command line tools the first time you run it).
 - A USB-C cable that carries data. A charge-only cable will not work, and neither will Apple's USB-C to Lightning cable.
@@ -66,7 +68,7 @@ Both modes give you the same desktop, apps, look and PIN lock. The full comparis
 1. Get the code and run the installer:
 
    ```
-   git clone https://github.com/peconi/omarkable.git
+   git clone https://github.com/prashant-em/omarkable.git
    cd omarkable
    ./install-omarchy-full.sh
    ```
