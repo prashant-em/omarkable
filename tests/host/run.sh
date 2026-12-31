@@ -479,13 +479,18 @@ t_refusals() {
   absent "$C/dev/home/root/omarkable"
   finish_case
 
-  new_case refuse-untested-os
+  new_case allow-untested-os
   preseed_key
   sed 's/3.29.1.0/3.31.0.9/' "$C/dev/etc/os-release" >"$C/tmp/os" && cp "$C/tmp/os" "$C/dev/etc/os-release"
   inst "" --light --yes --wait 0
-  expect_rc 7
+  expect_rc 0
   has "reMarkable OS 3.31.0.9 has not been tested"
-  absent "$C/dev/home/root/omarkable"
+  has "continuing on untested reMarkable OS"
+  finish_case
+
+  new_case allow-untested-os-flag
+  preseed_key
+  sed 's/3.29.1.0/3.31.0.9/' "$C/dev/etc/os-release" >"$C/tmp/os" && cp "$C/tmp/os" "$C/dev/etc/os-release"
   inst "" --light --yes --allow-untested-os --wait 0
   expect_rc 0
   finish_case
