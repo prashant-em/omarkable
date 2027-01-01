@@ -203,6 +203,20 @@ if [ $rc = 3 ] && grep -q 'swu_status is 1' "$work/o8"; then ok "refuses with a 
 fixture a; prepared_image b; echo "other kernel" > "$R/boot/fitImage"; runit "$work/o9" plan; rc=$?
 if [ $rc = 3 ] && grep -q 'not a supported base' "$work/o9"; then ok "refuses an unpinned stock release"; else bad "unpinned stock (rc=$rc)" "$work/o9"; fi
 
+# 9b. An experimental matching base warns, while a changed library is still blocked.
+fixture a; prepared_image b
+printf 'NAME="Codex Linux"\nIMG_VERSION=3.30.0.121\n' > "$R/etc/os-release"
+echo "3.30.0.121 6.12.49+git-imx8mm-ferrari-geadc2c7b4701 $fit $qsg" > "$BASES"
+sed 's/stock_os=3.29.1.0/stock_os=3.30.0.121/' "$st/image.env" > "$st/image.tmp"
+mv "$st/image.tmp" "$st/image.env"
+runit "$work/o9b" plan; rc=$?
+if [ "$rc" = 0 ] && grep -q 'WARNING: 3.30.0.121 is experimental' "$work/o9b"; then ok "experimental base warns"; else bad "experimental base (rc=$rc)" "$work/o9b"; fi
+no_writes "experimental plan"
+echo changed > "$R/usr/lib/plugins/scenegraph/libqsgepaper.so"
+runit "$work/o9c" plan; rc=$?
+if [ "$rc" = 3 ] && grep -q 'not a supported base' "$work/o9c"; then ok "changed experimental library is blocked"; else bad "changed experimental library (rc=$rc)" "$work/o9c"; fi
+no_writes "changed experimental base"
+
 # 10. switch before install: refused
 fixture a; runit "$work/o10" switch; rc=$?
 if [ $rc = 3 ] && grep -q 'nothing installed on root_b' "$work/o10"; then ok "switch refused before install"; else bad "switch before install (rc=$rc)" "$work/o10"; fi

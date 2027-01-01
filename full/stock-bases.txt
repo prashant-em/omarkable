@@ -7,3 +7,8 @@
 # Read on a Paper Pro (ferrari) on 2026-12-24 (read-only recon); the libqsgepaper hash
 # matches the one chalidm/reMarkable-Android pins for the same release.
 3.29.1.0 6.12.49+git-imx8mm-ferrari-geadc2c7b4701 ae22c791c4f3ca9f9cc6b65c03a4e0585c1b62b956826eeaebe2ec4d3fb94d9d 07aa9327f725288a5df5aebc33ea4b151c27d97d3b850279947ddddf3dd8ddec
+
+# EXPERIMENTAL: observed on one Paper Pro on 3.30.0.121.
+# Stock bridge probe and test-pattern calls returned success; visual output and
+# full-mode boot are not yet verified. Uses --kernel stock; not upstream support.
+3.30.0.121 6.18.37+git-imx8mm-ferrari-geeacdf30f024 a1cfab6a3cfb3b99f6400f3ea5b12509a66288b425ac54763c047d0510224ffd 8919d95747bf7062c1ca0ef8bc222c3a3ba8541097c34bbcc715c6e11c737013
