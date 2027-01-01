@@ -21,7 +21,7 @@ omarkable puts an Omarchy-style Linux desktop on your reMarkable Paper Pro: Arch
 
 > **Fork note:** Untested reMarkable OS versions continue by default with a warning. Compatibility is not verified; OS updates can change the display library.
 
-> **Experimental 3.30.0.121:** Full mode requires `--kernel stock` and the exact fingerprints in `full/stock-bases.txt`. On one tablet, the stock bridge probe and test-pattern calls succeeded, but the visual result and full-mode boot are unverified. This is not upstream support. The stock kernel lacks the extra VPN, loop-device and USB features of the omarkable kernel.
+> **Experimental 3.30.0.121:** Full mode requires `--kernel stock` and the exact fingerprints in `full/stock-bases.txt`. On one Paper Pro, the stock bridge probe and test-pattern calls succeeded, but the visual result was not verified. A full-mode attempt returned to reMarkable OS without a boot acknowledgment; the cause is unknown. This is not upstream support. The stock kernel lacks the extra VPN, loop-device and USB features of the omarkable kernel.
 
 It is an independent, MIT-licensed community project. Home page: [omarkable.org](https://omarkable.org). The latest release is [omarkable 1.0.1215](https://github.com/peconi/omarkable/releases/latest), with kernel [v6.12.49-omk8](https://github.com/peconi/omarkable-kernel/releases/tag/v6.12.49-omk8); what the first release brought: [v1.0 release notes](docs/releases/v1.0.md). A release is a build we publish; its number is the build number, the one the tablet shows (omarkable 1.0.N).
 

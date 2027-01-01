@@ -210,7 +210,7 @@ echo "3.30.0.121 6.12.49+git-imx8mm-ferrari-geadc2c7b4701 $fit $qsg" > "$BASES"
 sed 's/stock_os=3.29.1.0/stock_os=3.30.0.121/' "$st/image.env" > "$st/image.tmp"
 mv "$st/image.tmp" "$st/image.env"
 runit "$work/o9b" plan; rc=$?
-if [ "$rc" = 0 ] && grep -q 'WARNING: 3.30.0.121 is experimental' "$work/o9b"; then ok "experimental base warns"; else bad "experimental base (rc=$rc)" "$work/o9b"; fi
+if [ "$rc" = 0 ] && grep -q 'WARNING: 3.30.0.121 is experimental' "$work/o9b" && grep -q 'returned to stock without boot acknowledgment' "$work/o9b"; then ok "experimental base warns"; else bad "experimental base (rc=$rc)" "$work/o9b"; fi
 no_writes "experimental plan"
 echo changed > "$R/usr/lib/plugins/scenegraph/libqsgepaper.so"
 runit "$work/o9c" plan; rc=$?

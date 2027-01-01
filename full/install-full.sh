@@ -399,7 +399,7 @@ inventory_common() {
     block "stock OS $os_version (kernel $kernel) is not a supported base in full/stock-bases.txt, or its fitImage or libqsgepaper differs"
   fi
 
-  [ "$os_version" != "3.30.0.121" ] || echo "WARNING: 3.30.0.121 is experimental; full-mode boot is unvalidated and the display may fail."
+    [ "$os_version" != "3.30.0.121" ] || echo "WARNING: 3.30.0.121 is experimental; a full-mode attempt returned to stock without boot acknowledgment. Cause unknown; display is unverified."
 
   secboot=$(lp secboot)
   echo "secboot=$secboot"
